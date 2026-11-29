@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where in the world?</title>
+
+    <link rel="stylesheet" href="./CSS/main.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <h1 class="logo">Where in the world?</h1>
+            <button class="theme-toggle" id="theme-btn" type="button">
+                <span class="moon-icon">&#9789;</span>
+                <span class="theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <div class="controls-bar">
+            <div class="search-box">
+                <span class="search-icon">&#128269;</span>
+                <input type="text" placeholder="Search for a country...">
+            </div>
+
+            <div class="filter-dropdown">
+                <select aria-label="Filter by Region">
+                    <option value="" disabled selected>Filter by Region</option>
+                    <option value="africa">Africa</option>
+                    <option value="america">America</option>
+                    <option value="asia">Asia</option>
+                    <option value="europe">Europe</option>
+                    <option value="oceania">Oceania</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="countries-grid">
+            
+            <article class="country-card">
+                <img src="https://flagcdn.com/w320/de.png" alt="Germany flag" class="flag-img">
+                <div class="card-body">
+                    <h2 class="country-name">Germany</h2>
+                    <p class="country-info"><strong>Population:</strong> 81,770,900</p>
+                    <p class="country-info"><strong>Region:</strong> Europe</p>
+                    <p class="country-info"><strong>Capital:</strong> Berlin</p>
+                </div>
+            </article>
+
+            <article class="country-card">
+                <img src="https://flagcdn.com/w320/us.png" alt="United States of America flag" class="flag-img">
+                <div class="card-body">
+                    <h2 class="country-name">United States of America</h2>
+                    <p class="country-info"><strong>Population:</strong> 323,947,000</p>
+                    <p class="country-info"><strong>Region:</strong> Americas</p>
+                    <p class="country-info"><strong>Capital:</strong> Washington, D.C.</p>
+                </div>
+            </article>
+
+            <article class="country-card">
+                <img src="https://flagcdn.com/w320/br.png" alt="Brazil flag" class="flag-img">
+                <div class="card-body">
+                    <h2 class="country-name">Brazil</h2>
+                    <p class="country-info"><strong>Population:</strong> 206,135,893</p>
+                    <p class="country-info"><strong>Region:</strong> Americas</p>
+                    <p class="country-info"><strong>Capital:</strong> Brasília</p>
+                </div>
+            </article>
+
+            <article class="country-card">
+                <img src="https://flagcdn.com/w320/is.png" alt="Iceland flag" class="flag-img">
+                <div class="card-body">
+                    <h2 class="country-name">Iceland</h2>
+                    <p class="country-info"><strong>Population:</strong> 334,300</p>
+                    <p class="country-info"><strong>Region:</strong> Europe</p>
+                    <p class="country-info"><strong>Capital:</strong> Reykjavík</p>
+                </div>
+            </article>
+
+            <article class="country-card">
+                <img src="https://flagcdn.com/w320/af.png" alt="Afghanistan flag" class="flag-img">
+                <div class="card-body">
+                    <h2 class="country-name">Afghanistan</h2>
+                    <p class="country-info"><strong>Population:</strong> 27,657,145</p>
+                    <p class="country-info"><strong>Region:</strong> Asia</p>
+                    <p class="country-info"><strong>Capital:</strong> Kabul</p>
+                </div>
+            </article>
+
+            <article class="country-card">
+                <img src="https://flagcdn.com/w320/ax.png" alt="Åland Islands flag" class="flag-img">
+                <div class="card-body">
+                    <h2 class="country-name">Åland Islands</h2>
+                    <p class="country-info"><strong>Population:</strong> 28,875</p>
+                    <p class="country-info"><strong>Region:</strong> Europe</p>
+                    <p class="country-info"><strong>Capital:</strong> Mariehamn</p>
+                </div>
+            </article>
+
+            <article class="country-card">
+                <img src="https://flagcdn.com/w320/al.png" alt="Albania flag" class="flag-img">
+                <div class="card-body">
+                    <h2 class="country-name">Albania</h2>
+                    <p class="country-info"><strong>Population:</strong> 2,886,026</p>
+                    <p class="country-info"><strong>Region:</strong> Europe</p>
+                    <p class="country-info"><strong>Capital:</strong> Tirana</p>
+                </div>
+            </article>
+
+            <article class="country-card">
+                <img src="https://flagcdn.com/w320/dz.png" alt="Algeria flag" class="flag-img">
+                <div class="card-body">
+                    <h2 class="country-name">Algeria</h2>
+                    <p class="country-info"><strong>Population:</strong> 40,400,000</p>
+                    <p class="country-info"><strong>Region:</strong> Africa</p>
+                    <p class="country-info"><strong>Capital:</strong> Algiers</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <script>
+        const btn = document.getElementById('theme-btn');
+        btn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+        });
+    </script>
+</body>
+</html>

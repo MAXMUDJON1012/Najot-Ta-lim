@@ -1,0 +1,1329 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/inter-v20-latin-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/inter-v20-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/inter-v20-latin-600.woff2") format("woff2");
+}
+
+:root {
+  --header-height: 3.5rem;
+
+  --first-color: #dc3845;
+  --first-color-alt: #d1323e;
+  --title-color: #282525;
+  --text-color: #5d5656;
+  --text-color-light: #8b8383;
+  --body-color: #ffffff;
+  --container-color: #ffffff;
+
+  --body-font: "Inter", sans-serif;
+  --biggest-font-size: 1.5rem;
+  --h1-font-size: 1.5rem;
+  --h2-font-size: 1.25rem;
+  --h3-font-size: 1rem;
+  --normal-font-size: 0.938rem;
+  --small-font-size: 0.813rem;
+  --smaller-font-size: 0.75rem;
+
+  --font-medium: 500;
+  --font-semi-bold: 600;
+
+  --mb-0-25: 0.25rem;
+  --mb-0-5: 0.5rem;
+  --mb-1: 1rem;
+  --mb-1-5: 1.5rem;
+  --mb-2: 2rem;
+  --mb-2-5: 2.5rem;
+
+  --z-tooltip: 10;
+  --z-fixed: 100;
+}
+
+@media screen and (min-width: 968px) {
+  :root {
+    --biggest-font-size: 2.5rem;
+    --h1-font-size: 2.25rem;
+    --h2-font-size: 1.5rem;
+    --h3-font-size: 1.25rem;
+    --normal-font-size: 1rem;
+    --small-font-size: 0.875rem;
+    --smaller-font-size: 0.813rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body,
+button,
+input {
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+}
+
+body {
+  margin: var(--header-height) 0 0 0;
+  background-color: var(--body-color);
+  color: var(--text-color);
+  transition: 0.4s;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+}
+
+.nav__btns {
+  display: flex;
+  align-items: center;
+  column-gap: 1rem;
+}
+
+.nav-checkbox,
+.theme-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.change-theme {
+  color: var(--title-color);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.theme-icon--sun {
+  display: none;
+}
+
+body:has(#theme-button:checked) {
+  --title-color: hsl(355, 4%, 95%);
+  --text-color: hsl(355, 4%, 75%);
+  --text-color-light: hsl(355, 4%, 55%);
+  --body-color: hsl(355, 20%, 12%);
+  --container-color: hsl(355, 16%, 16%);
+}
+
+body:has(#theme-button:checked) .theme-icon--moon {
+  display: none;
+}
+
+body:has(#theme-button:checked) .theme-icon--sun {
+  display: block;
+}
+
+body:has(#theme-button:checked) .nav__menu {
+  box-shadow: 0 2px 4px hsla(0, 0%, 4%, 0.3);
+}
+
+body:has(#theme-button:checked) .message__container {
+  background-color: var(--container-color);
+}
+
+body:has(#theme-button:checked) .message__input {
+  background-color: var(--body-color);
+}
+
+body:has(#theme-button:checked) .message__button {
+  background-color: var(--first-color);
+}
+
+body:has(#theme-button:checked) .message__button:hover {
+  background-color: var(--first-color-alt);
+}
+
+body:has(#theme-button:checked)::-webkit-scrollbar {
+  background: hsl(355, 8%, 30%);
+}
+
+.container {
+  max-width: 968px;
+  margin-left: var(--mb-1-5);
+  margin-right: var(--mb-1-5);
+}
+
+.grid {
+  display: grid;
+}
+
+.main {
+  overflow: hidden;
+}
+
+.section {
+  padding: 4.5rem 0 1rem;
+}
+
+.section__title {
+  font-size: var(--h2-font-size);
+  margin-bottom: var(--mb-2-5);
+  text-align: center;
+  line-height: 140%;
+}
+
+.header {
+  width: 100%;
+  background-color: var(--body-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-fixed);
+  box-shadow: 0 1px 4px hsla(0, 4%, 15%, 0.1);
+  transition: 0.4s;
+}
+
+.nav {
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav__logo,
+.nav__close,
+.nav__toggle {
+  color: var(--title-color);
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  column-gap: 0.25rem;
+  font-weight: var(--font-medium);
+}
+
+.nav__logo-img {
+  width: 1.5rem;
+}
+
+.nav__toggle {
+  display: inline-flex;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 767px) {
+  .nav__menu {
+    position: fixed;
+    background-color: var(--body-color);
+    top: -100%;
+    left: 0;
+    width: 100%;
+    padding: 4rem 0;
+    border-radius: 0 0 1.5rem 1.5rem;
+    box-shadow: 0 1px 4px hsla(0, 4%, 15%, 0.1);
+    transition: 0.4s;
+  }
+}
+
+.nav__img {
+  width: 100px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-15deg);
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 1.5rem;
+}
+
+.nav__link {
+  color: var(--title-color);
+  font-weight: var(--font-medium);
+  transition: 0.3s;
+}
+
+.nav__link:hover {
+  color: var(--first-color);
+}
+
+.nav__close {
+  font-size: 2rem;
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  color: var(--title-color);
+}
+
+body:has(.nav-checkbox:checked) .nav__menu {
+  top: 0;
+}
+
+.scroll-header {
+  box-shadow: 0 1px 4px hsla(0, 4%, 15%, 0.1);
+}
+
+.active-link {
+  color: var(--first-color);
+}
+
+.home__container {
+  padding-top: 1.5rem;
+  row-gap: 1.5rem;
+}
+
+.home__img {
+  width: 320px;
+  justify-self: center;
+}
+
+.home__data {
+  text-align: center;
+}
+
+.home__title {
+  font-size: var(--biggest-font-size);
+  line-height: 140%;
+  margin-bottom: var(--mb-0-5);
+}
+
+.home__description {
+  font-size: var(--small-font-size);
+  padding: 0 2rem;
+  margin-bottom: var(--mb-2-5);
+}
+
+.button {
+  display: inline-block;
+  background-color: var(--first-color);
+  color: #fff;
+  padding: 1.15rem 2.75rem;
+  font-weight: var(--font-medium);
+  border-radius: 3rem;
+  transition: 0.3s;
+}
+
+.button:hover {
+  background-color: var(--first-color-alt);
+}
+
+.giving {
+  background-color: var(--body-color);
+}
+
+.giving .section__title {
+  line-height: 140%;
+}
+
+.giving__container {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem 1.5rem;
+}
+
+.giving__content {
+  width: 142px;
+  justify-self: center;
+  text-align: center;
+}
+
+.giving__img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 0 auto 0.75rem;
+  mix-blend-mode: multiply;
+  transition: 0.3s;
+}
+
+body:has(#theme-button:checked) .giving__img {
+  mix-blend-mode: lighten;
+}
+
+.giving__title {
+  font-size: var(--h3-font-size);
+  line-height: 30px;
+  margin-bottom: var(--mb-0-25);
+}
+
+.giving__description {
+  font-size: var(--small-font-size);
+  line-height: 21px;
+  color: var(--text-color);
+}
+
+.giving__img:hover {
+  transform: translateY(-0.25rem);
+}
+
+.celebrate__container {
+  row-gap: 1rem;
+}
+
+.celebrate__data {
+  text-align: center;
+}
+
+.celebrate__title {
+  margin-bottom: var(--mb-1-5);
+}
+
+.celebrate__description {
+  margin-bottom: var(--mb-2-5);
+}
+
+.celebrate__img {
+  width: 280px;
+  justify-self: center;
+}
+
+.gift__container {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.gift__card {
+  display: grid;
+  position: relative;
+  background-color: var(--container-color);
+  box-shadow: 0 4px 16px hsla(355, 25%, 15%, 0.1);
+  padding: 1.5rem 1rem 1rem;
+  border-radius: 0.75rem;
+}
+
+.gift__img {
+  width: 100px;
+  justify-self: center;
+  margin-bottom: var(--mb-0-25);
+  transition: 0.3s;
+}
+
+.gift__icon {
+  font-size: 1.25rem;
+  color: var(--first-color);
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.gift__price {
+  font-size: var(--h3-font-size);
+}
+
+.gift__title {
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-medium);
+}
+
+.gift__card:hover .gift__img {
+  transform: translateY(-0.25rem);
+}
+
+.new__container {
+  position: relative;
+}
+
+.new__track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 0.5rem;
+  justify-content: flex-start;
+}
+
+.new__track::-webkit-scrollbar {
+  display: none;
+}
+
+.new__card {
+  position: relative;
+  flex: 0 0 230px;
+  width: 230px;
+  background-color: var(--container-color);
+  box-shadow: 0 4px 16px hsla(355, 25%, 15%, 0.1);
+  padding: 1rem 1rem 1.5rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  scroll-snap-align: center;
+}
+
+.new__overlay {
+  width: 250px;
+  height: 250px;
+  background-color: var(--first-color);
+  border-radius: 50%;
+  position: absolute;
+  top: -5rem;
+  left: -0.65rem;
+  z-index: 0;
+}
+
+.new__img {
+  position: relative;
+  width: 150px;
+  margin: 0 auto var(--mb-2);
+  transition: 0.3s;
+  z-index: 1;
+}
+
+.new__price {
+  font-size: var(--h2-font-size);
+  position: relative;
+  z-index: 1;
+}
+
+.new__title {
+  font-weight: var(--font-medium);
+  position: relative;
+  z-index: 1;
+}
+
+.new__button {
+  display: flex;
+  padding: 0.5rem;
+  border-radius: 0.25rem 0.25rem 0.75rem 0.25rem;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.new__card:hover .new__img {
+  transform: translateY(-0.5rem);
+}
+
+.new__pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.new__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-color);
+  opacity: 0.4;
+}
+
+.new__dot--active {
+  background-color: var(--first-color);
+  opacity: 1;
+}
+
+.message__container {
+  row-gap: 3rem;
+  background-color: var(--first-color);
+  padding: 2.5rem 1.5rem 2.5rem;
+  border-radius: 1.25rem;
+}
+
+.message__form {
+  text-align: center;
+}
+
+.message__title {
+  color: #fff;
+  margin-bottom: var(--mb-1-5);
+}
+
+.message__input {
+  width: 100%;
+  background: #fff;
+  color: var(--text-color);
+  padding: 1rem 1.5rem;
+  border-radius: 3rem;
+  border: none;
+  outline: none;
+  margin-bottom: var(--mb-1);
+}
+
+.message__button {
+  background-color: var(--title-color);
+  width: 100%;
+}
+
+.message__button:hover {
+  background-color: var(--title-color);
+}
+
+.message__img {
+  width: 200px;
+  justify-self: center;
+  transform: rotate(15deg);
+}
+
+.footer {
+  overflow: hidden;
+}
+
+.footer__container {
+  position: relative;
+  row-gap: 2rem;
+}
+
+.footer__logo {
+  display: flex;
+  align-items: center;
+  column-gap: 0.25rem;
+  color: var(--title-color);
+  font-weight: var(--font-medium);
+}
+
+.footer__logo-img {
+  width: 1.5rem;
+}
+
+.footer__description {
+  font-size: var(--small-font-size);
+}
+
+.footer__logo,
+.footer__title {
+  margin-bottom: var(--mb-1);
+}
+
+.footer__title {
+  font-size: var(--h3-font-size);
+}
+
+.footer__links,
+.footer__aviables {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.75rem;
+}
+
+.footer__link {
+  color: var(--text-color);
+  transition: 0.3s;
+}
+
+.footer__link:hover {
+  color: var(--title-color);
+}
+
+.footer__aviable-img {
+  width: 100px;
+  cursor: pointer;
+}
+
+.footer__copy {
+  display: block;
+  margin: 3.5rem 0 1rem 0;
+  text-align: center;
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}
+
+.footer__img1,
+.footer__img2 {
+  position: absolute;
+  width: 100px;
+}
+
+.footer__img1 {
+  top: 25%;
+  right: 2rem;
+}
+
+.footer__img2 {
+  top: 75%;
+  right: -4rem;
+}
+
+.scrollup {
+  position: fixed;
+  right: 1rem;
+  bottom: 3rem;
+  background-color: var(--container-color);
+  box-shadow: 0 4px 12px hsla(0, 0%, 20%, 0.1);
+  display: inline-flex;
+  padding: 0.35rem;
+  border-radius: 0.25rem;
+  z-index: var(--z-tooltip);
+  opacity: 0.8;
+  transition: 0.4s;
+}
+
+.scrollup:hover {
+  opacity: 1;
+}
+
+.scrollup__icon {
+  color: var(--first-color);
+}
+
+.show-scroll {
+  bottom: 3rem;
+}
+
+::-webkit-scrollbar {
+  width: 0.6rem;
+  background: hsl(355, 8%, 44%);
+  border-radius: 1rem;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(355, 32%, 17%);
+  border-radius: 1rem;
+}
+
+@media screen and (max-width: 320px) {
+  .container {
+    margin-left: var(--mb-1);
+    margin-right: var(--mb-1);
+  }
+
+  .giving__container {
+    gap: 1rem;
+  }
+
+  .gift__container {
+    grid-template-columns: 150px;
+    justify-content: center;
+  }
+}
+
+@media screen and (min-width: 576px) {
+  .home__description {
+    padding: 0 8rem;
+  }
+
+  .giving__container {
+    grid-template-columns: repeat(2, 142px);
+    justify-content: center;
+    gap: 2.5rem 3.5rem;
+  }
+
+  .celebrate__description {
+    padding: 0 4rem;
+  }
+
+  .gift__container {
+    grid-template-columns: repeat(2, 180px);
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .message__input,
+  .message__button {
+    width: 60%;
+  }
+
+  .footer__container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 767px) {
+  body {
+    margin: 0;
+  }
+
+  body:has(#theme-button:checked) .nav__menu {
+    box-shadow: none;
+  }
+
+  .section {
+    padding: 6.5rem 0 2rem;
+  }
+
+  .nav {
+    height: calc(var(--header-height) + 1.5rem);
+    column-gap: 3rem;
+  }
+
+  .nav__toggle,
+  .nav__close,
+  .nav__img {
+    display: none;
+  }
+
+  .nav__menu {
+    margin-left: auto;
+  }
+
+  .nav__list {
+    flex-direction: row;
+    column-gap: 3rem;
+  }
+
+  .home__container,
+  .celebrate__container,
+  .message__container {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+  }
+
+  .home__container {
+    padding-top: 8rem;
+  }
+
+  .home__data {
+    text-align: initial;
+  }
+
+  .home__description {
+    padding: 0;
+  }
+
+  .giving__container {
+    grid-template-columns: repeat(3, 142px);
+    column-gap: 5rem;
+  }
+
+  .celebrate__data,
+  .celebrate__title {
+    text-align: initial;
+  }
+
+  .celebrate__description {
+    padding: 0;
+  }
+
+  .gift__container {
+    grid-template-columns: repeat(3, 200px);
+    gap: 2.5rem;
+  }
+
+  .footer__container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .container {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home__container {
+    column-gap: 1rem;
+  }
+
+  .home__img {
+    width: 500px;
+  }
+
+  .home__description {
+    padding-right: 8rem;
+  }
+
+  .giving.section {
+    padding: 4.5rem 0 2rem;
+  }
+
+  .giving .section__title {
+    line-height: 36px;
+    margin-bottom: 3.5rem;
+  }
+
+  .giving__container {
+    column-gap: 8rem;
+    padding-top: 0;
+  }
+
+  .giving__img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 0.75rem;
+  }
+
+  .celebrate__img {
+    width: 450px;
+  }
+
+  .celebrate__description {
+    padding-right: 7rem;
+  }
+
+  .gift__container {
+    padding-top: 2rem;
+  }
+
+  .gift__card {
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .gift__img {
+    width: 120px;
+    margin-bottom: var(--mb-1);
+  }
+
+  .gift__title {
+    font-size: var(--small-font-size);
+  }
+
+  .new__container {
+    padding-top: 2rem;
+  }
+
+  .new__track {
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .new__card:nth-child(4) {
+    display: none;
+  }
+
+  .new__pagination .new__dot:nth-child(4) {
+    display: none;
+  }
+
+  .new__card {
+    margin-bottom: 3rem;
+  }
+
+  .new__price {
+    font-size: var(--h3-font-size);
+  }
+
+  .message__container {
+    padding: 3.5rem 0;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 4rem;
+    justify-content: center;
+  }
+
+  .message__form {
+    text-align: initial;
+  }
+
+  .message__title {
+    font-size: var(--h1-font-size);
+  }
+
+  .message__input {
+    display: block;
+    width: 280px;
+  }
+
+  .message__button {
+    width: initial;
+  }
+
+  .message__img {
+    width: 320px;
+  }
+
+  .footer__container {
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+  }
+
+  .footer__copy {
+    margin-top: 7rem;
+  }
+
+  .footer__img1,
+  .footer__img2 {
+    width: 120px;
+  }
+
+  .footer__img1 {
+    top: 100%;
+    left: 0;
+  }
+
+  .footer__img2 {
+    top: 40%;
+    right: -7rem;
+  }
+
+  .scrollup {
+    right: 3rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christmas | Responsive Christmas Website</title>
+    <link rel="stylesheet" href="./CSS/main.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="nav-toggle" class="nav-checkbox" />
+    <input type="checkbox" id="theme-button" class="theme-checkbox" />
+
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="#home" class="nav__logo">
+          <img src="./images/logo.png" alt="" class="nav__logo-img" />
+          Christmas
+        </a>
+
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="#home" class="nav__link active-link">Home</a>
+            </li>
+            <li class="nav__item">
+              <a href="#celebrate" class="nav__link">Celebrate</a>
+            </li>
+            <li class="nav__item">
+              <a href="#gift" class="nav__link">Gifts</a>
+            </li>
+            <li class="nav__item">
+              <a href="#new" class="nav__link">New</a>
+            </li>
+          </ul>
+
+          <img src="./images/nav-light.png" alt="" class="nav__img" />
+
+          <label class="nav__close" for="nav-toggle" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </label>
+        </div>
+
+        <div class="nav__btns">
+          <label class="change-theme" for="theme-button" aria-label="Toggle theme">
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M12.1 22c-5.05 0-9.14-3.93-9.14-8.78 0-4.13 2.73-7.64 6.52-8.54.4-.1.77.22.77.64 0 .24-.13.47-.34.6A6.3 6.3 0 0 0 7.5 11.7c0 3.54 2.96 6.42 6.6 6.42 1.3 0 2.52-.36 3.56-1 .23-.14.52-.13.72.05.18.17.23.43.13.66A8.7 8.7 0 0 1 12.1 22Z" />
+            </svg>
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm0-16.5a.75.75 0 0 1 .75.75V4a.75.75 0 0 1-1.5 0V2.25A.75.75 0 0 1 12 1.5Zm0 16.5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 12 18Zm10.5-6a.75.75 0 0 1-.75.75H20a.75.75 0 0 1 0-1.5h1.75a.75.75 0 0 1 .75.75ZM4 12a.75.75 0 0 1-.75.75H1.5a.75.75 0 0 1 0-1.5h1.75A.75.75 0 0 1 4 12Zm14.6-6.1a.75.75 0 0 1 0 1.06l-1.24 1.24a.75.75 0 1 1-1.06-1.06l1.24-1.24a.75.75 0 0 1 1.06 0ZM7.7 16.3a.75.75 0 0 1 0 1.06l-1.24 1.24a.75.75 0 1 1-1.06-1.06l1.24-1.24a.75.75 0 0 1 1.06 0Zm10.66 1.06a.75.75 0 0 1-1.06 0l-1.24-1.24a.75.75 0 0 1 1.06-1.06l1.24 1.24a.75.75 0 0 1 0 1.06ZM6.46 6.96a.75.75 0 0 1-1.06 0L4.16 5.72A.75.75 0 0 1 5.22 4.66l1.24 1.24a.75.75 0 0 1 0 1.06Z" />
+            </svg>
+          </label>
+
+          <label class="nav__toggle" for="nav-toggle" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z" />
+            </svg>
+          </label>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="home section" id="home">
+        <div class="home__container container grid">
+          <img src="./images/home.png" alt="Christmas home illustration" class="home__img" />
+
+          <div class="home__data">
+            <h1 class="home__title">
+              Merry Christmas and<br />
+              Happy New Year!
+            </h1>
+            <p class="home__description">
+              Christmas and a new year is about to begin, all good wishes and successes.
+            </p>
+            <a href="#giving" class="button">Get Started</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="giving section" id="giving">
+        <h2 class="section__title">Start Giving This<br />Christmas</h2>
+
+        <div class="giving__container container grid">
+          <article class="giving__content">
+            <img src="./images/giving1.png" alt="Surprise gifts" class="giving__img" />
+            <h3 class="giving__title">Surprise gifts</h3>
+            <p class="giving__description">They are the best gifts there is.</p>
+          </article>
+
+          <article class="giving__content">
+            <img src="./images/giving2.png" alt="Ornaments" class="giving__img" />
+            <h3 class="giving__title">Ornaments</h3>
+            <p class="giving__description">Give a moment to decorate</p>
+          </article>
+
+          <article class="giving__content">
+            <img src="./images/giving3.png" alt="Lots of love" class="giving__img" />
+            <h3 class="giving__title">Lots of love</h3>
+            <p class="giving__description">Give away feelings that last forever</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="celebrate section" id="celebrate">
+        <div class="celebrate__container container grid">
+          <div class="celebrate__data">
+            <h2 class="section__title celebrate__title">
+              Celebrate With A<br />Lot Of Love
+            </h2>
+            <p class="celebrate__description">
+              In this holidays, celebrate with much love and peace, offering many
+              blessings to our loved ones, friends and neighbors, wishing them
+              a good Christmas message.
+            </p>
+            <a href="#message" class="button">Send Good Wishes</a>
+          </div>
+
+          <img src="./images/celebrate.png" alt="Celebrate Christmas" class="celebrate__img" />
+        </div>
+      </section>
+
+      <section class="gift section" id="gift">
+        <h2 class="section__title">Share A Gift</h2>
+
+        <div class="gift__container container grid">
+          <article class="gift__card">
+            <img src="./images/gift1.png" alt="Gingerbread" class="gift__img" />
+            <span class="gift__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+            <h3 class="gift__price">$15</h3>
+            <span class="gift__title">Gingerbread</span>
+          </article>
+
+          <article class="gift__card">
+            <img src="./images/gift2.png" alt="Santa Claus Hat" class="gift__img" />
+            <span class="gift__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+            <h3 class="gift__price">$22</h3>
+            <span class="gift__title">Santa Claus Hat</span>
+          </article>
+
+          <article class="gift__card">
+            <img src="./images/gift3.png" alt="Christmas Tree" class="gift__img" />
+            <span class="gift__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+            <h3 class="gift__price">$48</h3>
+            <span class="gift__title">Christmas Tree</span>
+          </article>
+
+          <article class="gift__card">
+            <img src="./images/gift4.png" alt="Snowman" class="gift__img" />
+            <span class="gift__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+            <h3 class="gift__price">$35</h3>
+            <span class="gift__title">Snowman</span>
+          </article>
+
+          <article class="gift__card">
+            <img src="./images/gift5.png" alt="Candy Stick" class="gift__img" />
+            <span class="gift__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+            <h3 class="gift__price">$12</h3>
+            <span class="gift__title">Candy Stick</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="new section" id="new">
+        <h2 class="section__title">New Gifts</h2>
+
+        <div class="new__container container">
+          <div class="new__track">
+            <article class="new__card">
+              <div class="new__overlay"></div>
+              <img src="./images/new1.png" alt="Reindeer" class="new__img" />
+              <h3 class="new__price">$95</h3>
+              <span class="new__title">Reindeer</span>
+              <a href="#gift" class="button new__button" aria-label="Add Reindeer to cart">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+              </a>
+            </article>
+
+            <article class="new__card">
+              <div class="new__overlay"></div>
+              <img src="./images/new2.png" alt="Snow Globe" class="new__img" />
+              <h3 class="new__price">$20</h3>
+              <span class="new__title">Snow Globe</span>
+              <a href="#gift" class="button new__button" aria-label="Add Snow Globe to cart">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+              </a>
+            </article>
+
+            <article class="new__card">
+              <div class="new__overlay"></div>
+              <img src="./images/new3.png" alt="Sledge" class="new__img" />
+              <h3 class="new__price">$75</h3>
+              <span class="new__title">Sledge</span>
+              <a href="#gift" class="button new__button" aria-label="Add Sledge to cart">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+              </a>
+            </article>
+
+            <article class="new__card">
+              <div class="new__overlay"></div>
+              <img src="./images/new4.png" alt="Christmas Wreath" class="new__img" />
+              <h3 class="new__price">$15</h3>
+              <span class="new__title">Christmas Wreath</span>
+              <a href="#gift" class="button new__button" aria-label="Add Christmas Wreath to cart">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="new__pagination">
+            <span class="new__dot new__dot--active"></span>
+            <span class="new__dot"></span>
+            <span class="new__dot"></span>
+            <span class="new__dot"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="message section" id="message">
+        <div class="message__container container grid">
+          <form class="message__form" action="#" method="get">
+            <h2 class="message__title">Send Good Wishes!</h2>
+            <input
+              type="text"
+              name="message"
+              placeholder="Write your message"
+              class="message__input"
+            />
+            <button type="submit" class="button message__button">Send Message</button>
+          </form>
+
+          <img src="./images/message.png" alt="Santa with gifts" class="message__img" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer section">
+      <div class="footer__container container grid">
+        <div>
+          <a href="#home" class="footer__logo">
+            <img src="./images/logo.png" alt="" class="footer__logo-img" />
+            Christmas
+          </a>
+          <p class="footer__description">This Christmas give<br />a lot of love</p>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Our Services</h3>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Pricing</a></li>
+            <li><a href="#" class="footer__link">Discounts</a></li>
+            <li><a href="#" class="footer__link">Shipping mode</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Support</h3>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">FAQs</a></li>
+            <li><a href="#" class="footer__link">Support center</a></li>
+            <li><a href="#" class="footer__link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Available On</h3>
+          <div class="footer__aviables">
+            <img src="./images/aviable1.png" alt="App Store" class="footer__aviable-img" />
+            <img src="./images/aviable2.png" alt="Google Play" class="footer__aviable-img" />
+          </div>
+        </div>
+
+        <img src="./images/footer1.png" alt="" class="footer__img1" />
+        <img src="./images/footer2.png" alt="" class="footer__img2" />
+      </div>
+
+      <span class="footer__copy">&#169; Bedimcode. All rigths reserved</span>
+    </footer>
+
+    <a href="#home" class="scrollup" id="scroll-up" aria-label="Scroll to top">
+      <svg class="scrollup__icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+      </svg>
+    </a>
+  </body>
+</html>

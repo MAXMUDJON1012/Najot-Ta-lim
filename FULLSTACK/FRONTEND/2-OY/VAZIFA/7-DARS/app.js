@@ -152,7 +152,7 @@
 //     bolinadimi = true;
 //   }
 //   console.log(bolinadimi);
-}
+// }
 
 // 40
 {

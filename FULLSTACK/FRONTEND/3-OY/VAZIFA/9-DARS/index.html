@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecobazar - Organic eCommerce Shop Website</title>
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./CSS/main.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. Top Utility Bar
+       ========================================================================= -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="store-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Store Location: Lincoln- 344, Illinois, Chicago, USA</span>
+      </div>
+
+      <div class="top-actions">
+        <div class="select-dropdown">
+          <span>Eng</span> ▾
+        </div>
+        <div class="select-dropdown">
+          <span>USD</span> ▾
+        </div>
+        <span class="divider-vert"></span>
+        <button class="auth-btn" onclick="alert('Demo: Signed in as Sarah Jenkins')">
+          Sign In / Sign Up
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. Middle Header
+       ========================================================================= -->
+  <header class="middle-header">
+    <div class="container">
+      <!-- Logo -->
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-10 7-1.16 2.91.44 5.37 2 6 .3-.48.65-1.01 1-1.6 1.83-3.1 3-5.4 3-6.4Z"/>
+          </svg>
+        </div>
+        <span class="logo-text">Ecobazar</span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <svg class="search-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="#4F46E5" stroke-width="2.2" fill="#38BDF8" fill-opacity="0.35"/>
+            <path d="M16 16L21 21" stroke="#6366F1" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="search-input" class="search-input" placeholder="Search..." oninput="handleSearch(event)" onkeydown="if(event.key==='Enter') executeSearch()">
+        </div>
+        <button class="search-btn" id="search-btn" onclick="executeSearch()">Search</button>
+      </div>
+
+      <!-- Actions (Wishlist & Cart: 2 items, $57.00 exact as in Figma) -->
+      <div class="header-actions">
+        <!-- Wishlist -->
+        <button class="icon-badge-btn" onclick="openWishlistDrawer()" title="Wishlist">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span class="badge-count" id="wishlist-badge-count">1</span>
+        </button>
+
+        <span class="divider-vert"></span>
+
+        <!-- Cart (Exact Figma: Badge 2, Total $57.00) -->
+        <div class="cart-action-btn" onclick="openCartDrawer()" title="Shopping Cart">
+          <div style="position: relative;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="badge-count" id="cart-badge-count">2</span>
+          </div>
+          <div class="cart-info">
+            <span class="cart-label">Shopping cart:</span>
+            <span class="cart-total" id="cart-total-price">$57.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       3. Main Nav Bar (#333333 Dark Strip)
+       ========================================================================= -->
+  <nav class="main-nav">
+    <div class="container">
+      <ul class="nav-links">
+        <li class="nav-item active"><a href="#" style="color:#FFF;">Home ▾</a></li>
+        <li class="nav-item"><a href="#">Shop ▾</a></li>
+        <li class="nav-item"><a href="#">Pages ▾</a></li>
+        <li class="nav-item"><a href="#">Blog ▾</a></li>
+        <li class="nav-item"><a href="#">About Us</a></li>
+        <li class="nav-item"><a href="#">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-contact">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>(219) 555-0114</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       4. Main Content (08_Shop 2 & node-id=622-101)
+       ========================================================================= -->
+  <main class="container">
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+      <a href="#">Home</a> ›
+      <a href="#">Shop</a> ›
+      <span class="current">Vegetables</span>
+    </div>
+
+    <!-- 5. Promotional Hero Banner (Figma node-id=622-101: Discount Bannar 1320 × 388 px) -->
+    <section class="discount-banner">
+      <div class="banner-card">
+        <div class="banner-content">
+          <span class="banner-eyebrow">BEST DEALS</span>
+          <h1 class="banner-title">Sale of the Month</h1>
+
+          <div class="countdown-timer">
+            <div class="time-box">
+              <span class="time-val" id="timer-days">00</span>
+              <span class="time-unit">DAYS</span>
+            </div>
+            <span class="time-colon">:</span>
+            <div class="time-box">
+              <span class="time-val" id="timer-hours">02</span>
+              <span class="time-unit">HOURS</span>
+            </div>
+            <span class="time-colon">:</span>
+            <div class="time-box">
+              <span class="time-val" id="timer-mins">18</span>
+              <span class="time-unit">MINS</span>
+            </div>
+            <span class="time-colon">:</span>
+            <div class="time-box">
+              <span class="time-val" id="timer-secs">46</span>
+              <span class="time-unit">SECS</span>
+            </div>
+          </div>
+
+          <button class="banner-cta" onclick="document.getElementById('products-area').scrollIntoView({behavior: 'smooth'})">
+            <span>Shop Now</span> →
+          </button>
+        </div>
+
+        <!-- 56% OFF Bright Orange Floating Circle Badge in node 622-101 -->
+        <div class="badge-discount-circle">
+          <span class="percent">56%</span>
+          <span class="txt">OFF</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Category Filter Toolbar -->
+    <div id="products-area" class="filter-toolbar">
+      <div class="category-pills">
+        <button class="cat-pill active" onclick="setCategory('All', this)">All Products</button>
+        <button class="cat-pill" onclick="setCategory('Vegetables', this)">Vegetables</button>
+        <button class="cat-pill" onclick="setCategory('Fresh Fruit', this)">Fresh Fruit</button>
+        <button class="cat-pill" onclick="setCategory('River Fish', this)">River Fish</button>
+        <button class="cat-pill" onclick="setCategory('Meat', this)">Meat</button>
+      </div>
+
+      <div class="filter-actions">
+        <span class="product-count">Showing <strong id="product-count">16</strong> products</span>
+        <select class="sort-select" onchange="renderProducts()">
+          <option value="featured">Sort by: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 7. Product Grid (All 16 products from Figma 08_Shop 2) -->
+    <div id="product-grid" class="product-grid"></div>
+
+    <!-- 8. Pagination (Exact Figma: < 1 2 3 4 5 ... 21 >) -->
+    <div class="pagination-container">
+      <button class="page-btn page-arrow">‹</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">4</button>
+      <button class="page-btn">5</button>
+      <span class="page-dots">...</span>
+      <button class="page-btn">21</button>
+      <button class="page-btn page-arrow">›</button>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       9. Newsletter Strip (Exact Figma text: Subcribe our Newsletter)
+       ========================================================================= -->
+  <section class="newsletter-strip">
+    <div class="container">
+      <div class="nl-info">
+        <h3 class="nl-title">Subcribe our Newsletter</h3>
+        <p class="nl-desc">Pellentesque eu nibh eget mauris congue mattis mattis nec tellus. Phasellus imperdiet elit eu magna.</p>
+      </div>
+
+      <form class="nl-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" id="nl-email-input" class="nl-input" placeholder="Your email address" required>
+        <button type="submit" class="nl-btn">Subscribe</button>
+      </form>
+
+      <div class="social-links">
+        <a href="#fb" class="social-circle active-fb">f</a>
+        <a href="#tw" class="social-circle">t</a>
+        <a href="#pin" class="social-circle">p</a>
+        <a href="#in" class="social-circle">in</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       10. Footer (Dark #1A1A1A, 5 Columns)
+       ========================================================================= -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 16px;">
+            <div class="logo-icon" style="background: var(--primary); color: #FFF;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-10 7-1.16 2.91.44 5.37 2 6 .3-.48.65-1.01 1-1.6 1.83-3.1 3-5.4 3-6.4Z"/>
+              </svg>
+            </div>
+            <span class="logo-text" style="color: #FFF; font-size: 26px;">Ecobazar</span>
+          </div>
+          <p>Morbi cursus porttitor enim lobortis molestie. Duis gravida turpis dui, eget bibendum magna congue nec.</p>
+          <div class="footer-contact">
+            <a href="tel:2195550114">(219) 555-0114</a>
+            <span style="color: var(--text-gray); margin: 0 4px;">or</span>
+            <a href="mailto:Proxy@gmail.com">Proxy@gmail.com</a>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h4>My Account</h4>
+          <ul class="footer-links">
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Order History</a></li>
+            <li><a href="#" style="color: #FFF;">Shopping Cart</a></li>
+            <li><a href="#">Wishlist</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h4>Helps</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Faqs</a></li>
+            <li><a href="#">Terms & Condition</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="footer-col">
+          <h4>Proxy</h4>
+          <ul class="footer-links">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Product</a></li>
+            <li><a href="#">Track Order</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5 -->
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#">Fruit & Vegetables</a></li>
+            <li><a href="#">Meat & Fish</a></li>
+            <li><a href="#">Bread & Bakery</a></li>
+            <li><a href="#">Beauty & Health</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar (Figma: © 2021 + 5 Payment Badges) -->
+      <div class="footer-bottom">
+        <span>Ecobazar eCommerce © 2021. All Rights Reserved</span>
+        <div class="payment-badges">
+          <span class="pay-badge">Apple Pay</span>
+          <span class="pay-badge">Visa</span>
+          <span class="pay-badge">Discover</span>
+          <span class="pay-badge">Mastercard</span>
+          <span class="pay-badge secure">🔒 Secure Payment</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       11. Quick View Modal (Exact Frame 09_Product_Quick View: Chinese Cabbage)
+       ========================================================================= -->
+  <div id="quickview-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="close-modal-btn" onclick="closeQuickView()">✕</button>
+
+      <div class="modal-body">
+        <!-- Gallery Left: 4 Thumbnails + Large Preview Image -->
+        <div class="modal-gallery">
+          <div class="gallery-thumbs" id="modal-thumbs-container"></div>
+          <div class="gallery-main-view">
+            <img id="modal-main-img" src="./IMAGES/Image.png" alt="Preview">
+          </div>
+        </div>
+
+        <!-- Details Right -->
+        <div class="modal-details">
+          <div>
+            <div class="modal-head-row">
+              <h2 id="modal-prod-title">Chinese Cabbage</h2>
+              <span class="badge-stock" id="modal-prod-stock">In Stock</span>
+            </div>
+
+            <div class="modal-meta-row">
+              <span id="modal-prod-stars" style="color: #FF8A00;">★★★★★</span>
+              <span id="modal-prod-reviews">4 Review</span> •
+              <span>SKU: <strong id="modal-prod-sku">2,51,594</strong></span>
+            </div>
+
+            <div class="modal-price-row">
+              <span class="modal-old-price" id="modal-prod-oldprice">$48.00</span>
+              <span class="modal-cur-price" id="modal-prod-price">$17.28</span>
+              <span class="badge-pill badge-discount" id="modal-prod-discount">64% Off</span>
+            </div>
+
+            <div class="modal-divider"></div>
+
+            <div class="modal-brand-share">
+              <div>Brand: <strong id="modal-prod-brand" style="border:1px solid #E6E6E6; padding: 2px 8px; border-radius: 4px;">farmary</strong></div>
+              <div>Share item: <strong style="color:#00B207;">f</strong> <strong>t p in</strong></div>
+            </div>
+
+            <p class="modal-desc" id="modal-prod-desc">
+              Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+            </p>
+          </div>
+
+          <div>
+            <div class="modal-divider"></div>
+
+            <div class="modal-actions-row">
+              <div class="qty-stepper">
+                <button class="qty-btn" onclick="adjustModalQty(-1)">-</button>
+                <input type="text" id="modal-qty-val" class="qty-input" value="5" readonly>
+                <button class="qty-btn" onclick="adjustModalQty(1)">+</button>
+              </div>
+
+              <button class="modal-add-cart-btn" onclick="addModalToCart()">
+                Add to Cart 🛒
+              </button>
+
+              <button id="modal-wish-btn" class="modal-wish-btn" onclick="toggleModalWishlist()">
+                ♥
+              </button>
+            </div>
+
+            <div class="modal-tags">
+              <div>Category: <strong id="modal-prod-cat" style="color: #00B207;">Vegetables</strong></div>
+              <div>Tag: <span id="modal-prod-tags">Vegetables Healthy Chinese Cabbage Green Cabbage</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       12. Cart Drawer
+       ========================================================================= -->
+  <div id="cart-drawer" class="drawer-overlay">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Shopping Cart (<span id="drawer-cart-count">2</span>)</h3>
+        <button onclick="closeCartDrawer()" style="font-size: 18px; color: #666;">✕</button>
+      </div>
+
+      <div class="free-ship-bar">
+        <div id="free-shipping-text">Add $2.74 more for Free Shipping!</div>
+        <div class="progress-track">
+          <div id="free-shipping-fill" class="progress-fill" style="width: 90%;"></div>
+        </div>
+      </div>
+
+      <div class="drawer-content" id="drawer-cart-items"></div>
+
+      <div class="drawer-footer">
+        <div class="drawer-total-row">
+          <span>Subtotal:</span>
+          <span id="drawer-subtotal">$57.00</span>
+        </div>
+        <div class="drawer-total-row">
+          <span>Shipping:</span>
+          <span id="drawer-shipping">FREE</span>
+        </div>
+        <div class="drawer-total-row grand">
+          <span>Total:</span>
+          <span id="drawer-grandtotal">$57.00</span>
+        </div>
+        <button class="drawer-checkout-btn" onclick="openCheckoutModal()">
+          Proceed to Checkout →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       13. Wishlist Drawer
+       ========================================================================= -->
+  <div id="wishlist-drawer" class="drawer-overlay">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>My Wishlist ♥</h3>
+        <button onclick="closeWishlistDrawer()" style="font-size: 18px; color: #666;">✕</button>
+      </div>
+      <div class="drawer-content" id="drawer-wishlist-items"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       14. Checkout Modal
+       ========================================================================= -->
+  <div id="checkout-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 520px; padding: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-size: 20px; font-weight: 700;">Complete Your Order</h3>
+        <button onclick="closeCheckoutModal()" style="font-size: 18px;">✕</button>
+      </div>
+
+      <form onsubmit="submitCheckout(event)">
+        <div style="margin-bottom: 12px;">
+          <label style="display:block; font-size: 12px; color: #666; margin-bottom: 4px;">Full Name</label>
+          <input type="text" required value="Dilshod Raxmatov" style="width: 100%; padding: 10px; border: 1px solid #E6E6E6; border-radius: 6px; font-size: 14px;">
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label style="display:block; font-size: 12px; color: #666; margin-bottom: 4px;">Phone Number</label>
+          <input type="tel" required value="+998 90 123 45 67" style="width: 100%; padding: 10px; border: 1px solid #E6E6E6; border-radius: 6px; font-size: 14px;">
+        </div>
+        <div style="margin-bottom: 16px;">
+          <label style="display:block; font-size: 12px; color: #666; margin-bottom: 4px;">Delivery Address</label>
+          <input type="text" required value="Toshkent shahar, Amir Temur ko'chasi" style="width: 100%; padding: 10px; border: 1px solid #E6E6E6; border-radius: 6px; font-size: 14px;">
+        </div>
+
+        <button type="submit" class="banner-cta" style="width: 100%; justify-content: center;">
+          Place Order Now 🛍️
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       15. Toast Notifications Container
+       ========================================================================= -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript Entry Point -->
+  <script src="./app.js"></script>
+</body>
+</html>

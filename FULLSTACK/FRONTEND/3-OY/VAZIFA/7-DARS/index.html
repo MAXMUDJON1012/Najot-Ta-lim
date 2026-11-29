@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — All Customers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./CSS/main.css" />
+  </head>
+  <body>
+    <div class="layout" id="layout">
+      <!-- Side Menu (306px / Minimize: 102px) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <div
+            class="brand"
+            id="sidebarToggle"
+            title="Menyuni yig'ish / ochish"
+          >
+            <svg width="37" height="37" viewBox="0 0 37 37" fill="none">
+              <path
+                d="M18.5 3.5L31.5 11V26L18.5 33.5L5.5 26V11L18.5 3.5Z"
+                stroke="#000000"
+                stroke-width="3"
+              />
+              <circle
+                cx="18.5"
+                cy="18.5"
+                r="5"
+                stroke="#000000"
+                stroke-width="3"
+              />
+            </svg>
+            <div class="brand-text">
+              <span class="brand-title">Dashboard</span>
+              <span class="brand-version">v.01</span>
+            </div>
+          </div>
+
+          <nav class="nav-menu">
+            <a href="#" class="nav-item">
+              <div class="nav-left">
+                <svg
+                  class="nav-icon"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="12"
+                    cy="10"
+                    r="2.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M12 12.5V16M12 14.5H14"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="nav-label">Dashboard</span>
+              </div>
+            </a>
+
+            <a href="#" class="nav-item">
+              <div class="nav-left">
+                <svg
+                  class="nav-icon"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M12 12L20 7.5M12 12V21M12 12L4 7.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                </svg>
+                <span class="nav-label">Product</span>
+              </div>
+              <svg
+                class="chevron"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M6 4L10 8L6 12"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+
+            <a href="#" class="nav-item active">
+              <div class="nav-left">
+                <svg
+                  class="nav-icon"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="12"
+                    cy="10"
+                    r="3"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M7.5 18C8.3 15.8 10 14.5 12 14.5C14 14.5 15.7 15.8 16.5 18"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="nav-label">Customers</span>
+              </div>
+              <svg
+                class="chevron"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M6 4L10 8L6 12"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+
+            <a href="#" class="nav-item">
+              <div class="nav-left">
+                <svg
+                  class="nav-icon"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <rect
+                    x="3"
+                    y="5"
+                    width="18"
+                    height="14"
+                    rx="3"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M16 12H21"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="nav-label">Income</span>
+              </div>
+              <svg
+                class="chevron"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M6 4L10 8L6 12"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+
+            <a href="#" class="nav-item">
+              <div class="nav-left">
+                <svg
+                  class="nav-icon"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M9 15L15 9"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="9.5" cy="9.5" r="1" fill="currentColor" />
+                  <circle cx="14.5" cy="14.5" r="1" fill="currentColor" />
+                </svg>
+                <span class="nav-label">Promote</span>
+              </div>
+              <svg
+                class="chevron"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M6 4L10 8L6 12"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+
+            <a href="#" class="nav-item">
+              <div class="nav-left">
+                <svg
+                  class="nav-icon"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 13.4876 3.36093 14.891 4 16.1272L3 21L7.8728 20C9.10904 20.6391 10.5124 21 12 21Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9.5 9.5C9.5 8.1 10.6 7.5 12 7.5C13.4 7.5 14.5 8.2 14.5 9.5C14.5 10.8 12 11.3 12 13"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="12" cy="16" r="1" fill="currentColor" />
+                </svg>
+                <span class="nav-label">Help</span>
+              </div>
+              <svg
+                class="chevron"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M6 4L10 8L6 12"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <!-- Upgrade PRO Banner -->
+          <div class="pro-card">
+            <p>Upgrade to PRO to get access all Features!</p>
+            <button type="button" class="pro-btn">Get Pro Now!</button>
+          </div>
+
+          <!-- User Profile (Ellipse 8.png) -->
+          <div class="user-profile">
+            <img
+              src="./bit.ly/Ellipse 8.png"
+              alt="Evano"
+              class="profile-avatar"
+            />
+            <div class="profile-info">
+              <h4>Evano</h4>
+              <span>Project Manager</span>
+            </div>
+            <svg
+              class="profile-arrow"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M6 9L12 15L18 9"
+                stroke="#757575"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+          <h1 class="greeting">Hello Evano 👋🏼,</h1>
+          <div class="global-search">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="#7E7E7E" stroke-width="2" />
+              <path
+                d="M20 20L16.5 16.5"
+                stroke="#7E7E7E"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input type="text" id="globalSearchInput" placeholder="Search" />
+          </div>
+        </header>
+
+        <!-- Stats Card -->
+        <section class="stats-card">
+          <div class="stat-box">
+            <div class="stat-icon-circle">
+              <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                <circle
+                  cx="16"
+                  cy="14"
+                  r="5"
+                  stroke="#00AC4F"
+                  stroke-width="2.6"
+                />
+                <path
+                  d="M7 31C7 26.5 11 23 16 23C21 23 25 26.5 25 31"
+                  stroke="#00AC4F"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="29"
+                  cy="15"
+                  r="4"
+                  stroke="#00AC4F"
+                  stroke-width="2.6"
+                />
+                <path
+                  d="M28 23.5C32 24 35 26.8 35 30.5"
+                  stroke="#00AC4F"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Total Customers</span>
+              <h2 class="stat-number">5,423</h2>
+              <div class="stat-trend up">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 15V5M10 5L5 10M10 5L15 10"
+                    stroke="#00AC4F"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span><strong>16%</strong> this month</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-divider"></div>
+
+          <div class="stat-box">
+            <div class="stat-icon-circle">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <circle
+                  cx="18"
+                  cy="13"
+                  r="5"
+                  stroke="#00AC4F"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M9 30C9 25.5 13 22 18 22C21 22 23.5 23.2 25 25"
+                  stroke="#00AC4F"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M25 29L28 32L34 26"
+                  stroke="#00AC4F"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Members</span>
+              <h2 class="stat-number">1,893</h2>
+              <div class="stat-trend down">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 5V15M10 15L5 10M10 15L15 10"
+                    stroke="#D0004B"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span><strong>1%</strong> this month</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-divider"></div>
+
+          <!-- Active Now (Ellipse 58 - 62.png) -->
+          <div class="stat-box">
+            <div class="stat-icon-circle">
+              <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                <rect
+                  x="6"
+                  y="7"
+                  width="30"
+                  height="21"
+                  rx="4"
+                  stroke="#00AC4F"
+                  stroke-width="2.6"
+                />
+                <path
+                  d="M6 23H36M21 28V35M14 35H28"
+                  stroke="#00AC4F"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Active Now</span>
+              <h2 class="stat-number" id="activeNowCount">189</h2>
+              <div class="avatar-stack">
+                <img src="./bit.ly/Ellipse 58.png" alt="Active user 1" />
+                <img src="./bit.ly/Ellipse 59.png" alt="Active user 2" />
+                <img src="./bit.ly/Ellipse 60.png" alt="Active user 3" />
+                <img src="./bit.ly/Ellipse 61.png" alt="Active user 4" />
+                <img src="./bit.ly/Ellipse 62.png" alt="Active user 5" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- All Customers Table Card -->
+        <section class="customers-card">
+          <div class="customers-header">
+            <div>
+              <h2 class="customers-title">All Customers</h2>
+              <span class="customers-subtitle">Active Members</span>
+            </div>
+
+            <div class="table-controls">
+              <div class="table-search">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="7"
+                    stroke="#7E7E7E"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M20 20L16.5 16.5"
+                    stroke="#7E7E7E"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <input type="text" id="tableSearchInput" placeholder="Search" />
+              </div>
+
+              <div class="sort-box">
+                <span class="sort-prefix">Short by :</span>
+                <select id="sortSelect" aria-label="Sort customers">
+                  <option value="newest">Newest</option>
+                  <option value="oldest">Oldest</option>
+                  <option value="name">Name (A-Z)</option>
+                  <option value="active">Active First</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer Name</th>
+                  <th>Company</th>
+                  <th>Phone Number</th>
+                  <th>Email</th>
+                  <th>Country</th>
+                  <th class="status-col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="customers-footer">
+            <p class="entries-info" id="entriesInfo">
+              Showing data 1 to 8 of 256K entries
+            </p>
+
+            <div class="pagination" id="pagination">
+              <button type="button" class="page-btn" id="prevBtn">&lt;</button>
+              <button type="button" class="page-btn active" data-page="1">
+                1
+              </button>
+              <button type="button" class="page-btn" data-page="2">2</button>
+              <button type="button" class="page-btn" data-page="3">3</button>
+              <button type="button" class="page-btn" data-page="4">4</button>
+              <span class="page-dots">...</span>
+              <button type="button" class="page-btn" data-page="40">40</button>
+              <button type="button" class="page-btn" id="nextBtn">&gt;</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,25 +1,24 @@
-
 :root {
-  --font-family: 'Space Mono', monospace;
-  --primary: #0079FF;
-  --primary-hover: #60ABFF;
-  --error: #F74646;
-  --bg-body: #141D2F;
-  --bg-card: #1E2A47;
-  --bg-inner: #141D2F;
-  --text-primary: #FFFFFF;
-  --text-secondary: #8E94A5;
-  --text-muted: #8E94A5;
+  --font-family: "Space Mono", monospace;
+  --primary: #0079ff;
+  --primary-hover: #60abff;
+  --error: #f74646;
+  --bg-body: #141d2f;
+  --bg-card: #1e2a47;
+  --bg-inner: #141d2f;
+  --text-primary: #ffffff;
+  --text-secondary: #8e94a5;
+  --text-muted: #8e94a5;
   --box-shadow: none;
 }
 
 [data-theme="light"] {
-  --bg-body: #F6F8FF;
-  --bg-card: #FEFEFE;
-  --bg-inner: #F6F8FF;
-  --text-primary: #2B3442;
-  --text-secondary: #4B6A9B;
-  --text-muted: #697C9A;
+  --bg-body: #f6f8ff;
+  --bg-card: #fefefe;
+  --bg-inner: #f6f8ff;
+  --text-primary: #2b3442;
+  --text-secondary: #4b6a9b;
+  --text-muted: #697c9a;
   --box-shadow: 0px 16px 30px -10px rgba(70, 96, 136, 0.2);
 }
 
@@ -38,7 +37,9 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .container {
@@ -48,6 +49,7 @@ body {
   flex-direction: column;
   gap: 24px;
 }
+
 header {
   display: flex;
   justify-content: space-between;
@@ -93,7 +95,9 @@ header {
   align-items: center;
   gap: 24px;
   box-shadow: var(--box-shadow);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .search-icon {
@@ -130,7 +134,7 @@ header {
 
 .search-btn {
   background-color: var(--primary);
-  color: #FFFFFF;
+  color: #ffffff;
   border: none;
   border-radius: 10px;
   padding: 12px 24px;
@@ -152,7 +156,9 @@ header {
   display: flex;
   gap: 37px;
   box-shadow: var(--box-shadow);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .avatar-col {
