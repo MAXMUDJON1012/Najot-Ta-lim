@@ -162,6 +162,16 @@ function renderErrorState(message) {
   `;
 }
 
+// Helper: Get local flag image path from images/ folder with online fallback
+function getLocalFlagUrl(country) {
+  const code2 = (country.code || "").toLowerCase();
+  const code3 = (country.alpha3Code || "").toLowerCase();
+
+  if (code2) return `images/${code2}.png`;
+  if (code3) return `images/${code3}.png`;
+  return country.flag || `https://flagcdn.com/w320/${code2 || "un"}.png`;
+}
+
 function renderCountriesGrid(countries) {
   if (!countries || countries.length === 0) {
     elements.countriesGrid.innerHTML = `
@@ -178,7 +188,8 @@ function renderCountriesGrid(countries) {
 
   elements.countriesGrid.innerHTML = countries.map(country => {
     const code = country.alpha3Code || country.code;
-    const flagUrl = country.flag || `https://flagcdn.com/w320/${(country.code || "un").toLowerCase()}.png`;
+    const localFlag = getLocalFlagUrl(country);
+    const fallbackFlag = country.flag || `https://flagcdn.com/w320/${(country.code || "un").toLowerCase()}.png`;
     const population = country.population != null ? Number(country.population).toLocaleString("en-US") : "N/A";
     const region = country.region || "N/A";
     const capital = country.capital || "N/A";
@@ -186,7 +197,7 @@ function renderCountriesGrid(countries) {
     return `
       <article class="country-card" onclick="openCountryDetail('${code}')" tabindex="0" role="button" aria-label="View details of ${country.name}">
         <div class="card-flag-box">
-          <img src="${flagUrl}" alt="${country.name} Flag" class="card-flag-img" loading="lazy">
+          <img src="${localFlag}" onerror="this.onerror=null; this.src='${fallbackFlag}';" alt="${country.name} Flag" class="card-flag-img" loading="lazy">
         </div>
         <div class="card-info">
           <h2 class="card-name">${country.name}</h2>
@@ -228,7 +239,8 @@ function renderDetailError(message) {
 }
 
 function renderDetailView(country) {
-  const flagUrl = country.flag || `https://flagcdn.com/w320/${(country.code || "un").toLowerCase()}.png`;
+  const localFlag = getLocalFlagUrl(country);
+  const fallbackFlag = country.flag || `https://flagcdn.com/w320/${(country.code || "un").toLowerCase()}.png`;
   const nativeName = country.nativeName || country.name;
   const population = country.population != null ? Number(country.population).toLocaleString("en-US") : "N/A";
   const region = country.region || "N/A";
@@ -268,7 +280,7 @@ function renderDetailView(country) {
 
   elements.countryDetailContainer.innerHTML = `
     <div class="detail-flag-box">
-      <img src="${flagUrl}" alt="${country.name} Flag" class="detail-flag-img">
+      <img src="${localFlag}" onerror="this.onerror=null; this.src='${fallbackFlag}';" alt="${country.name} Flag" class="detail-flag-img">
     </div>
 
     <div class="detail-info">
